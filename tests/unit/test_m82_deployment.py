@@ -1,8 +1,8 @@
 import os
 import pytest
 from pathlib import Path
-from aiops.doctor import SystemDoctor
-from aiops.config import Settings
+from stealthops.doctor import SystemDoctor
+from stealthops.config import Settings
 
 
 def test_m82_doctor_diagnostics(tmp_path):

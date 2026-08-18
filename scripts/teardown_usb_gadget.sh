@@ -6,7 +6,7 @@ set -e
 GADGET_DIR="/sys/kernel/config/usb_gadget/g1"
 
 echo "=================================================="
-echo "  AIOPS Composite USB Gadget Teardown            "
+echo "  StealthOps Composite USB Gadget Teardown            "
 echo "=================================================="
 
 if [ "$(id -u)" -ne 0 ]; then

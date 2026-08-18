@@ -1,6 +1,6 @@
 import pytest
 from pydantic import ValidationError
-from aiops.llm.schemas import ActionType, StructuredAction, CommandResult, LLMContext
+from stealthops.llm.schemas import ActionType, StructuredAction, CommandResult, LLMContext
 
 
 def test_structured_action_execute_command():

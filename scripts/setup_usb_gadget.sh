@@ -8,7 +8,7 @@ GADGET_DIR="/sys/kernel/config/usb_gadget/g1"
 CONFIGFS_DIR="/sys/kernel/config"
 
 echo "=================================================="
-echo "  AIOPS Composite USB Gadget Setup (ConfigFS)     "
+echo "  StealthOps Composite USB Gadget Setup (ConfigFS)     "
 echo "=================================================="
 
 # 1. Check Root Privileges
@@ -48,9 +48,9 @@ echo 0x0200 > bcdDevice
 echo 0x0200 > bcdUSB
 
 mkdir -p strings/0x409
-echo "AIOPS Security Team" > strings/0x409/manufacturer
-echo "AIOPS Composite Control Gadget" > strings/0x409/product
-echo "AIOPS-HID-ACM-001" > strings/0x409/serialnumber
+echo "StealthOps Security Team" > strings/0x409/manufacturer
+echo "StealthOps Composite Control Gadget" > strings/0x409/product
+echo "StealthOps-HID-ACM-001" > strings/0x409/serialnumber
 
 # 5. Create Configuration Block
 mkdir -p configs/c.1/strings/0x409

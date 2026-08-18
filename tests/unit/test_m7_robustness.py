@@ -4,15 +4,15 @@ import os
 import json
 import time
 from pathlib import Path
-from aiops.policy.validator import PolicyValidator, RiskLevel
-from aiops.io.mock_adapter import LocalMockAdapter
-from aiops.io.output import PhysicalSerialOutputAdapter, MAX_BUFFER_BYTES
-from aiops.llm.qwen import QwenProvider
-from aiops.agent.loop import AgentLoop
-from aiops.llm.schemas import CommandResult, StructuredAction, ActionType
-from aiops.benchmark.runner import BenchmarkRunner
-from aiops.benchmark.tasks import get_task
-from aiops.config import Settings
+from stealthops.policy.validator import PolicyValidator, RiskLevel
+from stealthops.io.mock_adapter import LocalMockAdapter
+from stealthops.io.output import PhysicalSerialOutputAdapter, MAX_BUFFER_BYTES
+from stealthops.llm.qwen import QwenProvider
+from stealthops.agent.loop import AgentLoop
+from stealthops.llm.schemas import CommandResult, StructuredAction, ActionType
+from stealthops.benchmark.runner import BenchmarkRunner
+from stealthops.benchmark.tasks import get_task
+from stealthops.config import Settings
 
 
 def test_m7_policy_bypass_subshells():
@@ -79,7 +79,7 @@ def test_m7_command_id_mismatch_prevention():
     adapter.connected = True
 
     # Test parsing text containing command_id 'cmd-WRONG' when expecting 'cmd-RIGHT'
-    corrupted_stream = "some output text __AIOPS_EOF_cmd-WRONG__:0"
+    corrupted_stream = "some output text __STEALTHOPS_EOF_cmd-WRONG__:0"
     stdout, stderr, exit_code, truncated = adapter._parse_output(corrupted_stream, command_id="cmd-RIGHT")
 
     # Should not match EOF regex for cmd-RIGHT
@@ -102,19 +102,19 @@ def test_m7_large_output_eof_sentinel_streaming():
     # Simulated 120 KB stream followed by EOF sentinel
     payload_chunk = "X" * 120 * 1024
     command_id = "cmd-large-eof"
-    raw_stream = payload_chunk + f"\n__AIOPS_EOF_{command_id}__:42\n"
+    raw_stream = payload_chunk + f"\n__STEALTHOPS_EOF_{command_id}__:42\n"
 
     # Simulate helper parsing
     match = None  # Helper test match
     stored = raw_stream[:max_buf]
-    eof_token = f"__AIOPS_EOF_{command_id}__"
+    eof_token = f"__STEALTHOPS_EOF_{command_id}__"
     
     # Verify EOF token is preserved when tail is searched
-    assert f"__AIOPS_EOF_{command_id}__:42" in raw_stream
+    assert f"__STEALTHOPS_EOF_{command_id}__:42" in raw_stream
     
     # Parse exit code 42
     import re
-    m = re.search(rf"__AIOPS_EOF_{re.escape(command_id)}__:(\d+)", raw_stream)
+    m = re.search(rf"__STEALTHOPS_EOF_{re.escape(command_id)}__:(\d+)", raw_stream)
     assert m is not None
     assert int(m.group(1)) == 42
 

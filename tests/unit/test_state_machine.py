@@ -1,5 +1,5 @@
-from aiops.agent.state import AgentState
-from aiops.agent.controller import AgentController
+from stealthops.agent.state import AgentState
+from stealthops.agent.controller import AgentController
 
 
 def test_agent_controller_initial_state():

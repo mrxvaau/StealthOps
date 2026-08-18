@@ -1,6 +1,6 @@
 import time
-from aiops.config import Settings
-from aiops.safety.limits import SafetyLimits
+from stealthops.config import Settings
+from stealthops.safety.limits import SafetyLimits
 
 
 def test_command_limit_check():

@@ -1,6 +1,6 @@
 import os
 import pytest
-from aiops.config import Settings
+from stealthops.config import Settings
 
 
 def test_default_config():

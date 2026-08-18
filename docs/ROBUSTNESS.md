@@ -58,7 +58,7 @@ STORE up to 10 MB in Memory Buffer
 CONTINUE READING STREAM (Discard excess payload bytes)
         │
         ▼
-SCAN SLIDING TAIL FOR EOF SENTINEL: __AIOPS_EOF_<command_id>__:<exit_code>
+SCAN SLIDING TAIL FOR EOF SENTINEL: __StealthOps_EOF_<command_id>__:<exit_code>
         │
         ▼
 PARSE EXIT CODE & COMMAND_ID

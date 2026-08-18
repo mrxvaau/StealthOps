@@ -1,7 +1,7 @@
 import pytest
-from aiops.config import Settings
-from aiops.llm.qwen import QwenProvider
-from aiops.llm.schemas import LLMContext
+from stealthops.config import Settings
+from stealthops.llm.qwen import QwenProvider
+from stealthops.llm.schemas import LLMContext
 
 
 def test_qwen_provider_init():

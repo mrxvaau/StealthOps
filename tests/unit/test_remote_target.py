@@ -1,9 +1,9 @@
 import pytest
-from aiops.io.target_adapter import RemoteTargetAdapter
-from aiops.io.mock_adapter import LocalMockAdapter
-from aiops.io.hid import USBHIDInputAdapter
-from aiops.io.output import PhysicalSerialOutputAdapter
-from aiops.adapters.linux import LinuxAdapter
+from stealthops.io.target_adapter import RemoteTargetAdapter
+from stealthops.io.mock_adapter import LocalMockAdapter
+from stealthops.io.hid import USBHIDInputAdapter
+from stealthops.io.output import PhysicalSerialOutputAdapter
+from stealthops.adapters.linux import LinuxAdapter
 
 
 def test_remote_target_adapter_init():
@@ -23,4 +23,4 @@ def test_linux_adapter_wrapping():
     wrapped = LinuxAdapter.wrap_target_command(cmd_id, cmd, serial_node="/dev/ttyACM0")
 
     assert "( uname -a ) > /dev/ttyACM0 2>&1" in wrapped
-    assert "__AIOPS_EOF_cmd-123456__:$?" in wrapped
+    assert "__STEALTHOPS_EOF_cmd-123456__:$?" in wrapped

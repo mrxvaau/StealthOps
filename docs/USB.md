@@ -70,7 +70,7 @@ echo 0x0200 > bcdUSB
 mkdir -p strings/0x409
 echo "fedcba9876543210" > strings/0x409/serialnumber
 echo "aiops" > strings/0x409/manufacturer
-echo "AIOPS Physical Keyboard" > strings/0x409/product
+echo "StealthOps Physical Keyboard" > strings/0x409/product
 
 # 4. Create HID Keyboard function
 mkdir -p functions/hid.usb0
@@ -112,7 +112,7 @@ fi
 Run the built-in `aiops` capability inspector:
 
 ```bash
-python -m aiops test-usb
+python -m stealthops test-usb
 ```
 
 Expected Output when ConfigFS is ready:
@@ -137,13 +137,13 @@ Expected Output when ConfigFS is ready:
 Connect the Android phone via USB cable to an open terminal on the Linux PC. Execute:
 
 ```bash
-python -m aiops usb-test "echo AIOPS_TEST"
+python -m stealthops usb-test "echo StealthOps_TEST"
 ```
 
 The external Linux PC terminal will receive keystrokes and execute:
 ```bash
-echo AIOPS_TEST
-AIOPS_TEST
+echo StealthOps_TEST
+StealthOps_TEST
 ```
 
 ---
@@ -151,5 +151,5 @@ AIOPS_TEST
 ## 5. Troubleshooting & Fallback Procedures
 
 - **Permission Denied on `/dev/hidg0`**: Run `su` in Termux and `chmod 666 /dev/hidg0`.
-- **Target Not Recognizing Keyboard**: Ensure UDC was bound (`echo "" > UDC` then re-echo the UDC name). Check `dmesg | tail` on the target Linux PC for `input: aiops AIOPS Physical Keyboard as /devices/...`.
+- **Target Not Recognizing Keyboard**: Ensure UDC was bound (`echo "" > UDC` then re-echo the UDC name). Check `dmesg | tail` on the target Linux PC for `input: aiops StealthOps Physical Keyboard as /devices/...`.
 - **Non-Android/Windows Host**: Operating on a non-Linux machine will show `UNSUPPORTED (NON-LINUX HOST)` in `test-usb`. Software unit tests and mock modes (`--mock`) remain 100% functional.

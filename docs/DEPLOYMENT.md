@@ -1,6 +1,6 @@
 # AI Operations Agent (`aiops`) — Deployment Packaging & Termux Setup Guide (M8.2)
 
-This document details the repeatable installation, configuration, USB ConfigFS gadget setup, diagnostics (`aiops doctor`), and operational workflows for deploying `aiops` on rooted Android/Termux devices.
+This document details the repeatable installation, configuration, USB ConfigFS gadget setup, diagnostics (`stealthops doctor`), and operational workflows for deploying `aiops` on rooted Android/Termux devices.
 
 ---
 
@@ -19,16 +19,16 @@ Run Installer: ./install.sh
 Configure .env File (LLM API Key & Approval Mode)
         │
         ▼
-Run Diagnostics: aiops doctor
+Run Diagnostics: stealthops doctor
         │
         ▼
-Configure USB Gadget: aiops usb setup (Requires root)
+Configure USB Gadget: stealthops usb setup (Requires root)
         │
         ▼
-Verify Status: aiops status
+Verify Status: stealthops status
         │
         ▼
-Ready for Operations: aiops ask "Report system memory"
+Ready for Operations: stealthops ask "Report system memory"
 ```
 
 ---
@@ -53,26 +53,26 @@ cp .env.example .env
 nano .env  # Add your LLM_API_KEY
 
 # 3. Run complete system diagnostics
-aiops doctor
+stealthops doctor
 
 # 4. Configure USB ConfigFS Composite Gadget (Requires Root)
-su -c "aiops usb setup"
+su -c "stealthops usb setup"
 
 # 5. Check active USB hardware status
-aiops usb status
+stealthops usb status
 
 # 6. Perform safe operational readiness check
-aiops start
+stealthops start
 
 # 7. Execute operational task with ALWAYS human approval (Default)
-aiops ask "Identify target OS and kernel version" --approval always
+stealthops ask "Identify target OS and kernel version" --approval always
 ```
 
 ---
 
-## 4. Environment & Hardware Diagnostics (`aiops doctor`)
+## 4. Environment & Hardware Diagnostics (`stealthops doctor`)
 
-`aiops doctor` performs a full diagnostic audit across platform, USB gadget, configuration, and Python dependencies:
+`stealthops doctor` performs a full diagnostic audit across platform, USB gadget, configuration, and Python dependencies:
 
 - **Platform Checks**: Android OS, Termux environment, Python 3.10+, Root privileges.
 - **USB Gadget Checks**: ConfigFS mount, UDC controller availability, `/dev/hidg0` (HID), `/dev/ttyGS0` (CDC-ACM), node permissions.

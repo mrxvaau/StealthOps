@@ -158,7 +158,7 @@ ai-ops-mvp/
 ├── .gitignore
 ├── .env.example
 ├── requirements.txt
-├── aiops/
+├── stealthops/
 │   ├── __init__.py
 │   ├── __main__.py
 │   ├── cli.py
@@ -239,19 +239,19 @@ Never commit real credentials.
 Required:
 
 ```text
-aiops setup
-aiops status
-aiops start
+stealthops setup
+stealthops status
+stealthops start
 aiops stop
 aiops pause
 aiops resume
 aiops connect
 aiops disconnect
-aiops ask "<objective>"
+stealthops ask "<objective>"
 aiops session
 aiops logs
-aiops config
-aiops test-llm
+stealthops config
+stealthops test-llm
 aiops test-usb
 aiops experiment
 ```
@@ -259,7 +259,7 @@ aiops experiment
 Example:
 
 ```bash
-aiops status
+stealthops status
 ```
 
 Expected:
@@ -858,7 +858,7 @@ The system prompt and policy engine must prevent terminal output from overriding
 Implement:
 
 ```bash
-aiops start --mock
+stealthops start --mock
 ```
 
 Mock mode simulates target output and allows the complete agent loop to be developed before physical USB is stable.
@@ -875,7 +875,7 @@ Mock output: Linux test-machine 6.8.0 x86_64 ...
 Implement:
 
 ```bash
-aiops ask --dry-run "diagnose disk usage"
+stealthops ask --dry-run "diagnose disk usage"
 ```
 
 The LLM may propose actions, but nothing is sent to the target.
@@ -1071,7 +1071,7 @@ Follow this order:
 
 ### M1 — LLM
 
-`aiops test-llm` works.
+`stealthops test-llm` works.
 
 ### M2 — Mock Agent
 
@@ -1132,7 +1132,7 @@ The MVP is complete when:
 Run:
 
 ```bash
-aiops start
+stealthops start
 ```
 
 Then:

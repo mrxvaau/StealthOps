@@ -1,12 +1,12 @@
 import pytest
 import json
-from aiops.benchmark.tasks import BENCHMARK_TASKS, get_task
-from aiops.benchmark.evaluator import TaskEvaluator, FailureCategory
-from aiops.benchmark.metrics import TaskMetrics, AggregatedMetrics
-from aiops.benchmark.storage import ExperimentStorage
-from aiops.benchmark.runner import BenchmarkRunner
-from aiops.llm.schemas import CommandResult
-from aiops.config import Settings
+from stealthops.benchmark.tasks import BENCHMARK_TASKS, get_task
+from stealthops.benchmark.evaluator import TaskEvaluator, FailureCategory
+from stealthops.benchmark.metrics import TaskMetrics, AggregatedMetrics
+from stealthops.benchmark.storage import ExperimentStorage
+from stealthops.benchmark.runner import BenchmarkRunner
+from stealthops.llm.schemas import CommandResult
+from stealthops.config import Settings
 
 
 def test_benchmark_task_definitions():

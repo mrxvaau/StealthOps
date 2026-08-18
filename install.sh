@@ -50,13 +50,13 @@ python3 -m pip install -e .
 if command -v aiops >/dev/null 2>&1; then
     echo "[OK] aiops CLI installed successfully!"
 else
-    echo "NOTICE: 'aiops' executable not found in system PATH. Use 'python3 -m aiops' or add ~/.local/bin to PATH."
+    echo "NOTICE: 'aiops' executable not found in system PATH. Use 'python3 -m stealthops' or add ~/.local/bin to PATH."
 fi
 
 echo "=================================================="
 echo "  INSTALLATION COMPLETE!                          "
 echo "  Next steps:                                     "
 echo "  1. Configure API key in .env                    "
-echo "  2. Run: aiops doctor                            "
-echo "  3. Run: aiops usb status                        "
+echo "  2. Run: stealthops doctor                            "
+echo "  3. Run: stealthops usb status                        "
 echo "=================================================="

@@ -45,7 +45,7 @@ We evaluated 5 physical return channel architectures for the Google Pixel 6a (An
 Target redirection commands are constructed using `LinuxAdapter.wrap_target_command()`:
 
 ```bash
-( <command> ) > /dev/ttyACM0 2>&1; echo "__AIOPS_EOF_<command_id>__:$?" > /dev/ttyACM0
+( <command> ) > /dev/ttyACM0 2>&1; echo "__StealthOps_EOF_<command_id>__:$?" > /dev/ttyACM0
 ```
 
 > [!IMPORTANT]
@@ -64,9 +64,9 @@ The protocol uses `2>&1`, which merges `stdout` and `stderr` into a single combi
 
 ### Delimiter Sentinel Format
 ```text
-__AIOPS_EOF_<command_id>__:<exit_code>
+__StealthOps_EOF_<command_id>__:<exit_code>
 ```
-Example: `__AIOPS_EOF_cmd-sess-99bc7b26-001__:0` or `__AIOPS_EOF_cmd-sess-99bc7b26-003__:0`
+Example: `__StealthOps_EOF_cmd-sess-99bc7b26-001__:0` or `__StealthOps_EOF_cmd-sess-99bc7b26-003__:0`
 
 ---
 

@@ -1,10 +1,10 @@
 import pytest
-from aiops.config import Settings
-from aiops.llm.factory import get_llm_provider
-from aiops.llm.openai import OpenAIProvider
-from aiops.llm.anthropic import AnthropicProvider
-from aiops.llm.openai_compatible import OpenAICompatibleProvider, QwenProvider
-from aiops.llm.schemas import StructuredAction, ActionType
+from stealthops.config import Settings
+from stealthops.llm.factory import get_llm_provider
+from stealthops.llm.openai import OpenAIProvider
+from stealthops.llm.anthropic import AnthropicProvider
+from stealthops.llm.openai_compatible import OpenAICompatibleProvider, QwenProvider
+from stealthops.llm.schemas import StructuredAction, ActionType
 
 
 def test_factory_openai_provider(tmp_path):

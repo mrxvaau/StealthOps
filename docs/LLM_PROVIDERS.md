@@ -6,7 +6,7 @@ This document details the model-agnostic LLM provider architecture, provider sel
 
 ## 1. Architecture: Provider-Agnostic Agent Core
 
-The `aiops` Agent Core depends **strictly** on the abstract `LLMProvider` interface (`aiops/llm/base.py`). No provider-specific logic exists inside `AgentLoop`, `PolicyEngine`, `ApprovalGate`, `TargetAdapter`, or `BenchmarkRunner`.
+The `aiops` Agent Core depends **strictly** on the abstract `LLMProvider` interface (`stealthops/llm/base.py`). No provider-specific logic exists inside `AgentLoop`, `PolicyEngine`, `ApprovalGate`, `TargetAdapter`, or `BenchmarkRunner`.
 
 ```text
                            Agent Core
@@ -58,7 +58,7 @@ The `aiops` Agent Core depends **strictly** on the abstract `LLMProvider` interf
 You can test connectivity, authentication, latency, and structured JSON parsing for any active provider using:
 
 ```bash
-python -m aiops test-llm
+python -m stealthops test-llm
 ```
 
 Example Output:

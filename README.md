@@ -1,7 +1,9 @@
-# AI Operations Agent (`aiops`)
+# StealthOps
 
-[![Automated Tests](https://img.shields.io/badge/pytest-61%20passed-brightgreen.svg)](tests/)
-[![Milestone Baseline](https://img.shields.io/badge/Milestone-M8.2%20Deployment-blue.svg)](docs/DEPLOYMENT.md)
+> StealthOps — An Externalized AI Operations Agent for heterogeneous computer environments through physical I/O.
+
+[![Automated Tests](https://img.shields.io/badge/pytest-68%20passed-brightgreen.svg)](tests/)
+[![Milestone Baseline](https://img.shields.io/badge/Milestone-v0.1.0-blue.svg)](docs/DEPLOYMENT.md)
 [![Security Pipeline](https://img.shields.io/badge/Security-2--Tier%20Approval%20Gate-orange.svg)](docs/APPROVAL.md)
 
 An autonomous physical system management agent running on an external control device (rooted Android phone with Termux or Linux host) that controls an un-agentized target computer over physical USB HID (keyboard input) and USB CDC-ACM (serial return output) using structured LLM reasoning.
@@ -15,7 +17,7 @@ Modern AI system administration agents typically require installing local runtim
 - SSH or remote administration services are disabled or compromised.
 - Operating system runtime dependencies cannot be modified on the target.
 
-`aiops` addresses this by externalizing the AI agent onto a physical control device (e.g., an Android phone connected via USB OTG). The control device presents itself to the target as a standard USB Keyboard (HID) and Serial Device (CDC-ACM), enabling non-invasive, out-of-band diagnostic inspection and system administration.
+`StealthOps` addresses this by externalizing the AI agent onto a physical control device (e.g., an Android phone connected via USB OTG). The control device presents itself to the target as a standard USB Keyboard (HID) and Serial Device (CDC-ACM), enabling non-invasive, out-of-band diagnostic inspection and system administration.
 
 ---
 
@@ -25,7 +27,7 @@ Modern AI system administration agents typically require installing local runtim
                            [ User Operational Objective ]
                                          │
                                          ▼
-                             [ AIOPS Agent Controller ]
+                             [ StealthOps Agent Controller ]
                                          │
                                          ▼
                             [ LLM Inference Provider ]
@@ -78,7 +80,7 @@ Modern AI system administration agents typically require installing local runtim
 - **Agent Loop**: Manages turn-by-turn state, history truncation, limit guardrails, and telemetry.
 - **PolicyEngine**: Local hard security boundary enforcing read-only rules, subshell quote inspection, and command blacklists.
 - **Human Approval Gate**: Interactive human control boundary prompting authorization per-turn (`ALWAYS`, `RISKY`, `AUTO`).
-- **USB Transport Adapters**: Transmits physical USB HID keystrokes and reads binary serial output chunks up to 10 MB with EOF sentinel parsing (`__AIOPS_EOF_<command_id>__:<exit_code>`).
+- **USB Transport Adapters**: Transmits physical USB HID keystrokes and reads binary serial output chunks up to 10 MB with EOF sentinel parsing (`__STEALTHOPS_EOF_<command_id>__:<exit_code>`).
 
 ---
 
@@ -95,9 +97,10 @@ Modern AI system administration agents typically require installing local runtim
 | **M6** | Benchmark & Evaluation | **COMPLETE** | 10 diagnostic tasks, regex evaluator, baseline comparison |
 | **M7** | Robustness & Security | **PASS (PHYSICAL PENDING)** | Subshell quote inspection, 10MB streaming, 50-cmd endurance |
 | **M8.1**| Human Approval Gate | **COMPLETE** | 2-tier security pipeline, ALWAYS/RISKY/AUTO modes |
-| **M8.2**| Deployment Packaging | **COMPLETE** | `install.sh`, `aiops doctor`, ConfigFS setup scripts |
+| **M8.2**| Deployment Packaging | **COMPLETE** | `install.sh`, `stealthops doctor`, ConfigFS setup scripts |
+| **SDK** | Multi-Provider LLM SDK | **COMPLETE** | OpenAI, Anthropic, Qwen, and OpenAI-Compatible endpoints |
 
-*Automated Test Regression Suite*: **61 passed / 0 failed (1.94s)**  
+*Automated Test Regression Suite*: **68 passed / 0 failed (2.53s)**  
 *Physical Hardware Status*: Note that automated pytest runs use mocked hardware interfaces when physical Android/USB hardware is unavailable.
 
 ---
@@ -112,8 +115,8 @@ Modern AI system administration agents typically require installing local runtim
 
 ```bash
 # 1. Clone repository
-git clone <YOUR_REPOSITORY_URL>
-cd ai-ops
+git clone https://github.com/mrxvaau/StealthOps.git
+cd StealthOps
 
 # 2. Run Idempotent Installer
 chmod +x install.sh
@@ -121,20 +124,22 @@ chmod +x install.sh
 
 # 3. Configure credentials in .env
 cp .env.example .env
-nano .env  # Set your LLM_API_KEY
+nano .env  # Set your LLM_API_KEY / OPENAI_API_KEY / ANTHROPIC_API_KEY
 
 # 4. Run System Doctor Diagnostics
-aiops doctor
+stealthops doctor
 
 # 5. Configure Composite USB Gadget (Requires Root on Android)
-su -c "aiops usb setup"
+su -c "stealthops usb setup"
 
 # 6. Verify System Readiness
-aiops start
+stealthops start
 
 # 7. Launch Operational Agent Session
-aiops ask "Identify target OS, kernel version, and disk space usage" --approval always
+stealthops ask "Identify target OS, kernel version, and disk space usage" --approval always
 ```
+
+*Backward Compatibility Note*: The legacy `aiops` command is maintained as a deprecated compatibility alias pointing to `stealthops`.
 
 ---
 
@@ -142,22 +147,22 @@ aiops ask "Identify target OS, kernel version, and disk space usage" --approval 
 
 ```bash
 # Display system environment & masked credentials status
-aiops status
+stealthops status
 
 # View active environment configuration settings
-aiops config
+stealthops config
 
 # Run complete hardware and software diagnostics
-aiops doctor
+stealthops doctor
 
 # Inspect active USB ConfigFS gadget status
-aiops usb status
+stealthops usb status
 
 # Execute agent loop with local mock adapter (Development / Testing)
-aiops ask "Report memory and filesystem utilization" --mock
+stealthops ask "Report memory and filesystem utilization" --mock
 
-# Test direct LLM API connectivity and JSON schema parsing
-aiops test-llm
+# Test direct LLM API connectivity across active provider
+stealthops test-llm
 ```
 
 ---
@@ -165,12 +170,12 @@ aiops test-llm
 ## 6. Project Structure
 
 ```text
-ai-ops/
-├── aiops/
+StealthOps/
+├── stealthops/
 │   ├── agent/          # Agent loop, state machine, and controller
 │   ├── benchmark/      # 10-task diagnostic benchmark suite & evaluator
 │   ├── io/             # USB HID, ACM Serial, & Target adapters
-│   ├── llm/            # Qwen / OpenAI API provider client & schemas
+│   ├── llm/            # Multi-provider LLM SDK clients & schemas
 │   ├── policy/         # Shell-aware PolicyEngine & Human Approval Gate
 │   ├── safety/         # Execution guardrails & limit enforcement
 │   ├── doctor.py       # SystemDoctor diagnostic engine
@@ -200,7 +205,7 @@ ai-ops/
 
 > [!IMPORTANT]
 > **Credential Safety Rule**: NEVER commit `.env` files, API keys, passwords, or raw secrets to source control.
-> - All user-facing commands (`aiops status`, `aiops config`, `aiops doctor`, `aiops test-llm`) display API Key status strictly as `CONFIGURED` or `NOT CONFIGURED` without printing key fragments.
+> - All user-facing commands (`stealthops status`, `stealthops config`, `stealthops doctor`, `stealthops test-llm`) display API Key status strictly as `CONFIGURED` or `NOT CONFIGURED` without printing key fragments.
 > - Secrets embedded in command strings are automatically masked (`[REDACTED]`) before terminal rendering or logging.
 
 ---
@@ -208,8 +213,6 @@ ai-ops/
 ## 8. Research Direction & Positioning
 
 This repository explores externalized AI agents that operate heterogeneous computer environments through an independent physical I/O interface without requiring the target environment to host the AI agent or run local agent software.
-
-*Note on Novelty*: Formal positioning, novel contributions, and comprehensive prior-art comparisons will be established in formal literature reviews.
 
 ---
 

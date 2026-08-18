@@ -57,26 +57,26 @@ For every benchmark task, the following metrics are recorded:
 
 ```bash
 # List all 10 diagnostic tasks
-python -m aiops benchmark list
+python -m stealthops benchmark list
 
 # Run a single benchmark task against local mock target
-python -m aiops benchmark run TASK-01
+python -m stealthops benchmark run TASK-01
 
 # Run the complete 10-task benchmark suite (mock mode, 1 run)
-python -m aiops benchmark run-all
+python -m stealthops benchmark run-all
 
 # Run repeated benchmark suite (e.g. 5 runs for statistical mean/median/stddev)
-python -m aiops benchmark run-all --runs 5
+python -m stealthops benchmark run-all --runs 5
 
 # Run static command baseline (no LLM calls) for ablation comparison
-python -m aiops benchmark run-all --baseline
+python -m stealthops benchmark run-all --baseline
 
 # Run physical hardware benchmark (requires rooted Android + Linux PC connected)
-python -m aiops benchmark run-all --physical
+python -m stealthops benchmark run-all --physical
 
 # View experiment runs list & render summary report
-python -m aiops benchmark results
-python -m aiops benchmark report <exp_id>
+python -m stealthops benchmark results
+python -m stealthops benchmark report <exp_id>
 ```
 
 ---

@@ -1,5 +1,5 @@
 import pytest
-from aiops.io.hid import HIDKeyMapper, USBHIDCapabilityInspector
+from stealthops.io.hid import HIDKeyMapper, USBHIDCapabilityInspector
 
 
 def test_hid_key_mapper_lowercase():

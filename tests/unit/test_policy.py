@@ -1,7 +1,7 @@
 import pytest
-from aiops.policy.risk import RiskLevel
-from aiops.policy.validator import PolicyValidator
-from aiops.llm.schemas import StructuredAction, ActionType
+from stealthops.policy.risk import RiskLevel
+from stealthops.policy.validator import PolicyValidator
+from stealthops.llm.schemas import StructuredAction, ActionType
 
 
 def test_low_risk_classification():

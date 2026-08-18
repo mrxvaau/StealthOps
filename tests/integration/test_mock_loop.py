@@ -1,9 +1,9 @@
 import pytest
-from aiops.config import Settings
-from aiops.llm.base import LLMProvider
-from aiops.llm.schemas import LLMContext, StructuredAction, ActionType
-from aiops.io.mock_adapter import LocalMockAdapter
-from aiops.agent.loop import AgentLoop
+from stealthops.config import Settings
+from stealthops.llm.base import LLMProvider
+from stealthops.llm.schemas import LLMContext, StructuredAction, ActionType
+from stealthops.io.mock_adapter import LocalMockAdapter
+from stealthops.agent.loop import AgentLoop
 
 
 class MockLLMProvider(LLMProvider):

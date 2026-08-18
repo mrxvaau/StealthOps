@@ -78,16 +78,16 @@ class ApprovalProvider(ABC):
 
 ```bash
 # Display active configuration including Approval Mode
-python -m aiops config
+python -m stealthops config
 
 # Execute task with ALWAYS approval mode (Default)
-python -m aiops ask "Report system memory usage" --approval always
+python -m stealthops ask "Report system memory usage" --approval always
 
 # Execute task with RISKY approval mode (Auto-approve LOW risk, prompt on MEDIUM)
-python -m aiops ask "Diagnose target environment" --approval risky
+python -m stealthops ask "Diagnose target environment" --approval risky
 
 # Execute task with AUTO approval mode (Autonomous execution governed by PolicyEngine)
-python -m aiops ask "Check active network interfaces" --approval auto
+python -m stealthops ask "Check active network interfaces" --approval auto
 ```
 
 ---
