@@ -12,7 +12,7 @@ class SessionSidebar(Widget):
         width: 32;
         dock: left;
         background: $surface-darken-1;
-        border-right: vline $primary-background;
+        border-right: solid $primary-background;
         padding: 1 1;
     }
     .section-title {

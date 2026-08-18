@@ -113,6 +113,15 @@ def test_tui_app_instantiation():
     assert app.approval_provider is not None
 
 
+@pytest.mark.asyncio
+async def test_tui_app_run_test_mount():
+    """Verify StealthOpsApp composes, parses CSS, and mounts cleanly in Textual test pilot."""
+    app = StealthOpsApp()
+    async with app.run_test(size=(80, 24)) as pilot:
+        await pilot.pause(0.1)
+        assert app.is_mounted
+
+
 def test_core_without_textual_subprocess():
     """Mandatory requirement 14: Prove Core modules import cleanly in an environment where Textual is unavailable."""
     import subprocess
