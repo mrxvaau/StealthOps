@@ -1,10 +1,43 @@
+# Environment & Secrets
 .env
-.venv
+.env.*
+!.env.example
+
+# Python Cache & Artifacts
 __pycache__/
-*.pyc
+*.py[cod]
+*$py.class
+*.so
 .pytest_cache/
-data/
-experiments/results/
-dist/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual Environments
+venv/
+.venv/
+env/
+ENV/
+
+# Build & Package Distribution
 build/
+dist/
 *.egg-info/
+*.egg
+
+# Agent Runtime Data & Logs
+data/
+logs/
+sessions/
+experiments/results/
+*.db
+*.sqlite3
+
+# IDEs & System Files
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
