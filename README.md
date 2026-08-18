@@ -2,7 +2,7 @@
 
 > StealthOps — An Externalized AI Operations Agent for heterogeneous computer environments through physical I/O.
 
-[![Automated Tests](https://img.shields.io/badge/pytest-68%20passed-brightgreen.svg)](tests/)
+[![Automated Tests](https://img.shields.io/badge/pytest-79%20passed-brightgreen.svg)](tests/)
 [![Milestone Baseline](https://img.shields.io/badge/Milestone-v0.1.0-blue.svg)](docs/DEPLOYMENT.md)
 [![Security Pipeline](https://img.shields.io/badge/Security-2--Tier%20Approval%20Gate-orange.svg)](docs/APPROVAL.md)
 
@@ -100,7 +100,7 @@ Modern AI system administration agents typically require installing local runtim
 | **M8.2**| Deployment Packaging | **COMPLETE** | `install.sh`, `stealthops doctor`, ConfigFS setup scripts |
 | **SDK** | Multi-Provider LLM SDK | **COMPLETE** | OpenAI, Anthropic, Qwen, and OpenAI-Compatible endpoints |
 
-*Automated Test Regression Suite*: **68 passed / 0 failed (2.53s)**  
+*Automated Test Regression Suite*: **79 passed / 0 failed (3.06s)**  
 *Physical Hardware Status*: Note that automated pytest runs use mocked hardware interfaces when physical Android/USB hardware is unavailable.
 
 ---
