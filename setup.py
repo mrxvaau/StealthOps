@@ -14,6 +14,9 @@ setup(
         "pydantic-settings>=2.0.0",
         "rich>=13.0.0",
     ],
+    extras_require={
+        "tui": ["textual>=0.40.0"],
+    },
     entry_points={
         "console_scripts": [
             "stealthops=stealthops.cli:app",

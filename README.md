@@ -126,16 +126,19 @@ chmod +x install.sh
 cp .env.example .env
 nano .env  # Set your LLM_API_KEY / OPENAI_API_KEY / ANTHROPIC_API_KEY
 
-# 4. Run System Doctor Diagnostics
-stealthops doctor
+# 4. Install optional TUI interface dependencies (Optional)
+pip install -e ".[tui]"
 
-# 5. Configure Composite USB Gadget (Requires Root on Android)
+# 5. Launch Interactive Agentic TUI (Default)
+stealthops
+
+# 6. Configure Composite USB Gadget (Requires Root on Android)
 su -c "stealthops usb setup"
 
-# 6. Verify System Readiness
-stealthops start
+# 7. Verify System Readiness
+stealthops doctor
 
-# 7. Launch Operational Agent Session
+# 8. Launch Operational CLI Agent Session (Scripting / Automation)
 stealthops ask "Identify target OS, kernel version, and disk space usage" --approval always
 ```
 

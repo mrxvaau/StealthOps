@@ -33,10 +33,22 @@ app = typer.Typer(
 console = Console()
 
 
-@app.callback()
-def main_callback():
-    """StealthOps — An Externalized AI Operations Agent CLI."""
+@app.callback(invoke_without_command=True)
+def main_callback(ctx: typer.Context):
+    """StealthOps — An Externalized AI Operations Agent."""
     setup_logging()
+    if ctx.invoked_subcommand is None:
+        if sys.stdin.isatty() and sys.stdout.isatty():
+            try:
+                from stealthops.ui.app import StealthOpsApp
+                tui_app = StealthOpsApp()
+                tui_app.run()
+            except ImportError as ex:
+                console.print(f"[bold red]TUI Launch Error:[/bold red] Interactive TUI requires the optional TUI dependency.")
+                console.print("Install with: [cyan]pip install stealthops[tui][/cyan] or [cyan]pip install textual[/cyan]")
+                console.print("Run 'stealthops --help' to view available CLI commands.")
+        else:
+            console.print(ctx.get_help())
 
 
 @app.command("status")
